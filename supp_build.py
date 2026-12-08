@@ -65,7 +65,11 @@ def more(i):
 # weekly product tiers (meta-cards/scorecard/build.py, owner 22/10): jt_a / jt_b / jt_c / jt_new as custom_label_4 for product sets.
 # Labels 0 and 1 belong to the site feed. A label alone changes no delivery: only product sets that filter on it do.
 tiers = json.load(open('product_tiers.json')) if os.path.exists('product_tiers.json') else {}
+# A9 title test (owner 8/12): half A ids get a longer title here; every other row repeats the live title, so no cell is empty.
+# A title applies only while the live feed title still equals expected_live_title. Undo: empty a9_titles.csv to its header row.
+a9 = {r['id']: r for r in csv.DictReader(open('a9_titles.csv', encoding='utf-8'))} if os.path.exists('a9_titles.csv') else {}
+a9t = lambda i: a9[i]['title'] if i in a9 and cur[i][1] == a9[i]['expected_live_title'] else cur[i][1]
 with open('feed/supplementary.csv', 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['id', 'image_link', 'additional_image_link', 'video[0].url', 'video[1].url', 'custom_label_4'])
-    w.writerows([r[0], r[1], *more(r[0]), tiers.get(r[0], 'jt_new')] for r in rows)
+    w = csv.writer(f); w.writerow(['id', 'image_link', 'additional_image_link', 'video[0].url', 'video[1].url', 'custom_label_4', 'title'])
+    w.writerows([r[0], r[1], *more(r[0]), tiers.get(r[0], 'jt_new'), a9t(r[0])] for r in rows)
 print('supplementary rows', len(rows), 'of first', n, '| auto', sum(1 for r in rows if '/auto/' in r[1]), '| v2', sum(1 for r in rows if '/v2/' in r[1]), '| v3', sum(1 for r in rows if '/v3/' in r[1]), '| v4', sum(1 for r in rows if '/v4/' in r[1]), '| v5', sum(1 for r in rows if '/v5/' in r[1]), '| v6', sum(1 for r in rows if '/v6/' in r[1]), '| v7', sum(1 for r in rows if '/v7/' in r[1]), '| v9 extras', sum(1 for r in rows if x_ok(r[0])))
