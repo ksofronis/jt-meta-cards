@@ -1492,19 +1492,14 @@ null,
 },
 "91444": {
 "key": [
-"https://jthomedesign.gr/wp-content/uploads/2026/08/DSC2547.jpg",
+"https://jthomedesign.gr/wp-content/uploads/2026/08/DSC2547.jpg?wsr",
 "Κομοδίνο Paris 55x42x56",
-[
-132,
-126,
-2017,
-1384
-],
+null,
 "Klarna|3 άτοκες δόσεις|V13"
 ],
 "files": {
-"story": "v9x/91444-179332d6-story.mp4",
-"feed": "v9x/91444-179332d6-feed.mp4"
+"story": "v9x/91444-4461e836-story.mp4",
+"feed": "v9x/91444-4461e836-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -21728,11 +21723,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2017/09/DSC09038.jpg",
 "Κρεβάτι Simple 174x212x115",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/89003-118e304e-story.mp4",
-"feed": "v9x/89003-118e304e-feed.mp4"
+"story": "v9x/89003-21d22529-story.mp4",
+"feed": "v9x/89003-21d22529-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -21937,11 +21932,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2026/01/DSC09055.jpg",
 "Κρεβάτι City",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/89026-1dfc39f0-story.mp4",
-"feed": "v9x/89026-1dfc39f0-feed.mp4"
+"story": "v9x/89026-7a9bdbaf-story.mp4",
+"feed": "v9x/89026-7a9bdbaf-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -21951,19 +21946,14 @@ null,
 },
 "91371": {
 "key": [
-"https://jthomedesign.gr/wp-content/uploads/2026/07/DSC2466.jpg",
+"https://jthomedesign.gr/wp-content/uploads/2026/07/DSC2466.jpg?wsr",
 "Βοηθητικό Τραπεζάκι σαλονιού Taso 3/45*52",
-[
-334,
-0,
-1852,
-1184
-],
+null,
 "Klarna|3 άτοκες δόσεις|V13"
 ],
 "files": {
-"story": "v9x/91371-48915c8f-story.mp4",
-"feed": "v9x/91371-48915c8f-feed.mp4"
+"story": "v9x/91371-ca69f8bf-story.mp4",
+"feed": "v9x/91371-ca69f8bf-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -22166,11 +22156,11 @@ null,
 1009,
 853
 ],
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/45361-53ce5c90-story.mp4",
-"feed": "v9x/45361-53ce5c90-feed.mp4"
+"story": "v9x/45361-519ea021-story.mp4",
+"feed": "v9x/45361-519ea021-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -22200,11 +22190,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2024/01/DSC04449-Edit.jpg",
 "Κρεβάτι Riviera 170x220x103",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/77331-d3900202-story.mp4",
-"feed": "v9x/77331-d3900202-feed.mp4"
+"story": "v9x/77331-b426bc0f-story.mp4",
+"feed": "v9x/77331-b426bc0f-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -23567,11 +23557,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2020/10/aria.webp",
 "Στρώμα Aria",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/45645-3fb8f819-story.mp4",
-"feed": "v9x/45645-3fb8f819-feed.mp4"
+"story": "v9x/45645-c2681159-story.mp4",
+"feed": "v9x/45645-c2681159-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -31016,6 +31006,57 @@ null,
 "files": {
 "story": "v9x/93281-74c83648-story.mp4",
 "feed": "v9x/93281-74c83648-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"93277": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2026/11/IMG-8767e5955699a3213f867e1c3f34493a-V.jpg?wsr",
+"Κρεβάτι Iris",
+null,
+"Klarna|3 άτοκες δόσεις|V13"
+],
+"files": {
+"story": "v9x/93277-ef8e9f72-story.mp4",
+"feed": "v9x/93277-ef8e9f72-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"93273": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2026/11/IMG-410baf85444eb7392f6ac60d380f83e7-V.jpg?wsr",
+"Κρεβάτι Norma",
+null,
+"TBI|Έως 60 δόσεις|V13"
+],
+"files": {
+"story": "v9x/93273-0bcf6b71-story.mp4",
+"feed": "v9x/93273-0bcf6b71-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"93354": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2026/11/andriana.jpg?wsr",
+"Κρεβάτι Andriana",
+null,
+"Klarna|3 άτοκες δόσεις|V13"
+],
+"files": {
+"story": "v9x/93354-13a16d1b-story.mp4",
+"feed": "v9x/93354-13a16d1b-feed.mp4"
 },
 "qc": {
 "story": true,
