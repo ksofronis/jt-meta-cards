@@ -680,11 +680,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2023/09/DSC04165.jpg",
 "Κρεβάτι Mary με στρώμα Energy και Αποθηκευτικό Χώρο 170x216x108",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/75434-f974fe02-story.mp4",
-"feed": "v9x/75434-f974fe02-feed.mp4"
+"story": "v9x/75434-afed18b1-story.mp4",
+"feed": "v9x/75434-afed18b1-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -14306,11 +14306,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2017/09/memory_lux.webp",
 "Στρώμα Memory Lux",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/45663-fd97463e-story.mp4",
-"feed": "v9x/45663-fd97463e-feed.mp4"
+"story": "v9x/45663-eaa1c1be-story.mp4",
+"feed": "v9x/45663-eaa1c1be-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -15410,11 +15410,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2017/09/DSC09038.jpg",
 "Κρεβάτι Simple 174x212x115",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/89001-118e304e-story.mp4",
-"feed": "v9x/89001-118e304e-feed.mp4"
+"story": "v9x/89001-21d22529-story.mp4",
+"feed": "v9x/89001-21d22529-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -15726,11 +15726,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2026/01/DSC09028.jpg",
 "Κρεβάτι Comfort",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/89051-c96fdc68-story.mp4",
-"feed": "v9x/89051-c96fdc68-feed.mp4"
+"story": "v9x/89051-1ecfbb9d-story.mp4",
+"feed": "v9x/89051-1ecfbb9d-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -15799,11 +15799,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2026/01/DSC09055.jpg",
 "Κρεβάτι City",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/89022-1dfc39f0-story.mp4",
-"feed": "v9x/89022-1dfc39f0-feed.mp4"
+"story": "v9x/89022-7a9bdbaf-story.mp4",
+"feed": "v9x/89022-7a9bdbaf-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -30068,11 +30068,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2026/07/MPO225AA00168-1445x690-1-principale.jpg",
 "Massaggio Deluxe",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/90984-a9bef71f-story.mp4",
-"feed": "v9x/90984-a9bef71f-feed.mp4"
+"story": "v9x/90984-fdec6f68-story.mp4",
+"feed": "v9x/90984-fdec6f68-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -30872,14 +30872,14 @@ null,
 },
 "93074": {
 "key": [
-"https://jthomedesign.gr/wp-content/uploads/2026/11/saudi1.jpg",
+"https://jthomedesign.gr/wp-content/uploads/2026/11/saudi1.jpg?wsr",
 "Κρεβάτι Saudi 160x215",
 null,
 "Klarna|3 άτοκες δόσεις|V13"
 ],
 "files": {
-"story": "v9x/93074-fff8403e-story.mp4",
-"feed": "v9x/93074-fff8403e-feed.mp4"
+"story": "v9x/93074-cfd8dfd0-story.mp4",
+"feed": "v9x/93074-cfd8dfd0-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -30889,14 +30889,14 @@ null,
 },
 "93056": {
 "key": [
-"https://jthomedesign.gr/wp-content/uploads/2026/11/19123.jpg",
+"https://jthomedesign.gr/wp-content/uploads/2026/11/19123.jpg?wsr",
 "Γωνιακός Καναπές Petran 280x200x98",
 null,
 "TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/93056-4abaecf8-story.mp4",
-"feed": "v9x/93056-4abaecf8-feed.mp4"
+"story": "v9x/93056-a3b57895-story.mp4",
+"feed": "v9x/93056-a3b57895-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -30965,6 +30965,40 @@ null,
 "files": {
 "story": "v9x/93342-9223df3e-story.mp4",
 "feed": "v9x/93342-9223df3e-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"93350": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2026/11/primiti.jpg?wsr",
+"Κρεβάτι Primiti",
+null,
+"TBI|Έως 60 δόσεις|V13"
+],
+"files": {
+"story": "v9x/93350-92a00ff8-story.mp4",
+"feed": "v9x/93350-92a00ff8-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"88790": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2017/08/napoli_mpoufe.jpg",
+"Μπουφέ Napoli",
+null,
+"TBI|Έως 60 δόσεις|V13"
+],
+"files": {
+"story": "v9x/88790-12d7c212-story.mp4",
+"feed": "v9x/88790-12d7c212-feed.mp4"
 },
 "qc": {
 "story": true,
