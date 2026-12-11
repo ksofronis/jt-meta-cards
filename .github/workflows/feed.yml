@@ -17,6 +17,8 @@ jobs:
         with:
           ref: main  # a run queued behind another must build on the latest commit, not the one it was queued at
       - run: python3 feed_rewrite.py
+      - run: python3 b1000_feed.py
+        continue-on-error: true  # campaign B test feed (separate catalog); never blocks the main feed
       - run: python3 release.py
       - run: sudo apt-get install -y -qq fonts-liberation >/dev/null && pip install -q pillow numpy
       - run: python3 auto_cards.py
@@ -52,6 +54,7 @@ jobs:
           if [ -f v9x_manifest.json ]; then git add v9x_manifest.json; fi
           if [ -f site_photos_qc.json ]; then git add site_photos_qc.json; fi
           if [ -d review ]; then git add -A review; fi
+          if [ -f b1000/feed/facebook.xml ]; then git add b1000/feed/facebook.xml; fi
           [ -e PAUSE ] || git rm -q --cached --ignore-unmatch PAUSE
           git diff --cached --quiet && exit 0
           git commit -m "feed refresh"
