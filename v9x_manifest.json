@@ -23834,11 +23834,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2017/09/ocean.webp",
 "Στρώμα Ocean",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/45711-defff6a8-story.mp4",
-"feed": "v9x/45711-defff6a8-feed.mp4"
+"story": "v9x/45711-0398c378-story.mp4",
+"feed": "v9x/45711-0398c378-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -23851,11 +23851,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2026/01/DSC09028.jpg",
 "Κρεβάτι Comfort",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/89049-c96fdc68-story.mp4",
-"feed": "v9x/89049-c96fdc68-feed.mp4"
+"story": "v9x/89049-1ecfbb9d-story.mp4",
+"feed": "v9x/89049-1ecfbb9d-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -24238,11 +24238,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2017/09/velvet.webp",
 "Στρώμα Velvet",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/79262-fe700c52-story.mp4",
-"feed": "v9x/79262-fe700c52-feed.mp4"
+"story": "v9x/79262-06c31b9c-story.mp4",
+"feed": "v9x/79262-06c31b9c-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -24423,11 +24423,11 @@ null,
 1280,
 853
 ],
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/48498-af587228-story.mp4",
-"feed": "v9x/48498-af587228-feed.mp4"
+"story": "v9x/48498-20c02216-story.mp4",
+"feed": "v9x/48498-20c02216-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -24941,11 +24941,11 @@ null,
 1184,
 853
 ],
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/62758-41ec9a4c-story.mp4",
-"feed": "v9x/62758-41ec9a4c-feed.mp4"
+"story": "v9x/62758-ab038b59-story.mp4",
+"feed": "v9x/62758-ab038b59-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -25194,11 +25194,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2017/09/ocean.webp",
 "Στρώμα Ocean",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/45714-defff6a8-story.mp4",
-"feed": "v9x/45714-defff6a8-feed.mp4"
+"story": "v9x/45714-0398c378-story.mp4",
+"feed": "v9x/45714-0398c378-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -25279,11 +25279,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2026/07/MPO224AA00430-1445x690-1-principale.jpg",
 "Magnicool 10 Firm",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/90854-6e7e78dc-story.mp4",
-"feed": "v9x/90854-6e7e78dc-feed.mp4"
+"story": "v9x/90854-f4a2025a-story.mp4",
+"feed": "v9x/90854-f4a2025a-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -30160,11 +30160,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2022/10/b35e2b30-0296-432e-b96c-e1dae34886c6.png",
 "Κρεβάτι Erato 166x210x107",
 null,
-"Klarna|3 άτοκες δόσεις|V13"
+"TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/59146-c1d1e13b-story.mp4",
-"feed": "v9x/59146-c1d1e13b-feed.mp4"
+"story": "v9x/59146-9f3bb1da-story.mp4",
+"feed": "v9x/59146-9f3bb1da-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -31057,6 +31057,40 @@ null,
 "files": {
 "story": "v9x/93354-13a16d1b-story.mp4",
 "feed": "v9x/93354-13a16d1b-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"93357": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2026/11/lydia.jpg?wsr",
+"Κρεβάτι Lydia",
+null,
+"TBI|Έως 60 δόσεις|V13"
+],
+"files": {
+"story": "v9x/93357-01fdb399-story.mp4",
+"feed": "v9x/93357-01fdb399-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"93346": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2026/11/longwave.jpg?wsr",
+"Κρεβάτι Longwave",
+null,
+"Klarna|3 άτοκες δόσεις|V13"
+],
+"files": {
+"story": "v9x/93346-d97e0920-story.mp4",
+"feed": "v9x/93346-d97e0920-feed.mp4"
 },
 "qc": {
 "story": true,
