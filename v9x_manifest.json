@@ -27001,14 +27001,19 @@ null,
 },
 "91435": {
 "key": [
-"https://jthomedesign.gr/wp-content/uploads/2026/08/DSC2558.jpg?wsr",
+"https://jthomedesign.gr/wp-content/uploads/2026/08/DSC2558.jpg",
 "Συρταριέρα Paris 110x50x81",
-null,
+[
+159,
+83,
+1976,
+1295
+],
 "Klarna|3 άτοκες δόσεις|V13"
 ],
 "files": {
-"story": "v9x/91435-08e016e2-story.mp4",
-"feed": "v9x/91435-08e016e2-feed.mp4"
+"story": "v9x/91435-c2b81875-story.mp4",
+"feed": "v9x/91435-c2b81875-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -30916,14 +30921,14 @@ null,
 },
 "93062": {
 "key": [
-"https://jthomedesign.gr/wp-content/uploads/2026/02/DSC1595-Edit.jpg?wsr",
+"https://jthomedesign.gr/wp-content/uploads/2026/02/DSC1595-Edit.jpg",
 "Κρεβάτι Fiona με στρώμα και αποθηκευτικό χώρο",
 null,
 "TBI|Έως 60 δόσεις|V13"
 ],
 "files": {
-"story": "v9x/93062-dc979972-story.mp4",
-"feed": "v9x/93062-dc979972-feed.mp4"
+"story": "v9x/93062-17fd044f-story.mp4",
+"feed": "v9x/93062-17fd044f-feed.mp4"
 },
 "qc": {
 "story": true,
