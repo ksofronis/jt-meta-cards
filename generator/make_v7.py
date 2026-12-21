@@ -35,7 +35,13 @@ d11_on = lambda iid: D11 and iid not in D11_HOLD
 P1_ROOM = json.load(open(os.path.join(_ROOT, 'p1_room.json'))) if os.path.exists(os.path.join(_ROOT, 'p1_room.json')) else {}
 P1_HOLD = {l.strip() for l in open(os.path.join(_ROOT, 'p1_holdout.txt')) if l.strip() and not l.startswith('#')} if os.path.exists(os.path.join(_ROOT, 'p1_holdout.txt')) else set()
 p1_on = lambda iid: iid in P1_ROOM and iid not in P1_HOLD
-x_salt = lambda iid: ('|V14' if d11_on(iid) else '|V13') + ('|P1' if p1_on(iid) else '')  # per-product video design salt
+# Direction A "calm facts on v10" test (owner 21/12/2026): decor cards (lamps, mirrors, canvases, salon cushions) get one fact chip,
+# a size line and a colour row, each only where the product's own page states it. a_facts.json = {id: {chip, dims, colours:[[name, hex]], src:{...}}};
+# control half = ids in a_holdout.txt (random, stratified by impressions). Rollback: empty a_facts.json ({})
+A_FACTS = json.load(open(os.path.join(_ROOT, 'a_facts.json'))) if os.path.exists(os.path.join(_ROOT, 'a_facts.json')) else {}
+A_HOLD = {l.strip() for l in open(os.path.join(_ROOT, 'a_holdout.txt')) if l.strip() and not l.startswith('#')} if os.path.exists(os.path.join(_ROOT, 'a_holdout.txt')) else set()
+a_on = lambda iid: iid in A_FACTS and iid not in A_HOLD
+x_salt = lambda iid: ('|V14' if d11_on(iid) else '|V13') + ('|P1' if p1_on(iid) else '') + ('|A1' if a_on(iid) else '')  # per-product video design salt
 X_SALT_PREV = '|V13'  # supp_build keeps publishing the previous videos until each product's new ones are uploaded
 X_SALT = '|V14' if D11 else '|V13'  # V14: v11 deeper-card video design; V13: video carries the warranty chip like the main card; V12: video gallery shots only from site photos cleared as product photos; V11: complete from frame 0 (21/10)  # v10 video (hook + gallery shots + swatch-row cycle, 2026-10-21): part of the extras key, so every extra rebuilds once
 name_salt = lambda title: '|nc' if CODE.match(title or '') else ''  # in the card hash, so affected cards get a new file name
@@ -93,7 +99,14 @@ def build(it):
     if fab and all('/αδιάβροχο' in t.lower() for t in fab): b.insert(0, 'Αδιάβροχο ύφασμα')
     if 'Νέα Προϊόντα' in ptype: b.insert(0, 'ΝΕΟ')
     if 'Καναπέδες' in ptype: b = [x for x in b if x != 'Στα μέτρα σας']
-    return {'d11': d11_on(g('id')), 'id': g('id'), 'name': name, 'dims': (dims[0] + ' cm') if dims and not mattress else '', 'image': P1_ROOM[g('id')] if p1_on(g('id')) else g('image_link'), 'p1': p1_on(g('id')),
+    dim_s = (dims[0] + ' cm') if dims and not mattress else ''
+    af = A_FACTS[g('id')] if a_on(g('id')) else None
+    if af:  # direction A: fills only what the card lacks; existing chips keep their order and the 2-chip / warranty-slot limits
+        if af.get('chip') and af['chip'] not in b: b.append(af['chip'])
+        if not dim_s and af.get('dims'): dim_s = af['dims']
+        if not sw and len(af.get('colours') or []) > 1:
+            sw_terms = [n for n, _ in af['colours']]; sw = [{'hex': h} for _, h in af['colours']]; sw_label = f'{len(sw)} χρώματα'
+    return {'d11': d11_on(g('id')), 'id': g('id'), 'name': name, 'dims': dim_s, 'image': P1_ROOM[g('id')] if p1_on(g('id')) else g('image_link'), 'p1': p1_on(g('id')), 'a1': bool(af),
             'badges': list(dict.fromkeys(b))[:2], 'swatches': sw, 'swatch_label': sw_label,
             'sizes': sizes if mattress else [], 'secondary': sec, 'finance': finance_line(g('sale_price') or g('price')),
             'warranty': has_warranty(ptype), 'swatch_terms': sw_terms, 'gallery': [e.text.strip() for e in it.findall('g:additional_image_link', namespaces=NS) if e.text and site_photo_ok(e.text.strip())]}
