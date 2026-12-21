@@ -41,6 +41,14 @@ p1_on = lambda iid: iid in P1_ROOM and iid not in P1_HOLD
 A_FACTS = json.load(open(os.path.join(_ROOT, 'a_facts.json'))) if os.path.exists(os.path.join(_ROOT, 'a_facts.json')) else {}
 A_HOLD = {l.strip() for l in open(os.path.join(_ROOT, 'a_holdout.txt')) if l.strip() and not l.startswith('#')} if os.path.exists(os.path.join(_ROOT, 'a_holdout.txt')) else set()
 a_on = lambda iid: iid in A_FACTS and iid not in A_HOLD
+# TBI number-led instalments test (owner 21/12/2026, picked mocks A20 + B21): the treated half shows a "TBI" chip + big number:
+# up to EUR 1,000 "6 άτοκες δόσεις" (site plan, jttbi snippet), EUR 1,000-10,000 "12 άτοκες | έως 60 δόσεις" (60 smaller, grey).
+# Control half keeps Klarna 3 / TBI Έως 60. tbi_ids.txt = treated ids, tbi_holdout.txt = control ids (record only). Rollback: empty tbi_ids.txt
+_ids = lambda f: {l.strip() for l in open(os.path.join(_ROOT, f)) if l.strip() and not l.startswith('#')} if os.path.exists(os.path.join(_ROOT, f)) else set()
+T_IDS = _ids('tbi_ids.txt')
+_t_clash = T_IDS & (set(A_FACTS) | set(P1_ROOM) | P1_HOLD)
+if _t_clash: print('TBI test: ids also in direction A / v12 tests keep the old pill:', sorted(_t_clash)[:20])  # one test per product
+tbi_on = lambda iid: iid in T_IDS and iid not in _t_clash
 x_salt = lambda iid: ('|V14' if d11_on(iid) else '|V13') + ('|P1' if p1_on(iid) else '') + ('|A1' if a_on(iid) else '')  # per-product video design salt
 X_SALT_PREV = '|V13'  # supp_build keeps publishing the previous videos until each product's new ones are uploaded
 X_SALT = '|V14' if D11 else '|V13'  # V14: v11 deeper-card video design; V13: video carries the warranty chip like the main card; V12: video gallery shots only from site photos cleared as product photos; V11: complete from frame 0 (21/10)  # v10 video (hook + gallery shots + swatch-row cycle, 2026-10-21): part of the extras key, so every extra rebuilds once
@@ -108,7 +116,7 @@ def build(it):
             sw_terms = [n for n, _ in af['colours']]; sw = [{'hex': h} for _, h in af['colours']]; sw_label = f'{len(sw)} χρώματα'
     return {'d11': d11_on(g('id')), 'id': g('id'), 'name': name, 'dims': dim_s, 'image': P1_ROOM[g('id')] if p1_on(g('id')) else g('image_link'), 'p1': p1_on(g('id')), 'a1': bool(af),
             'badges': list(dict.fromkeys(b))[:2], 'swatches': sw, 'swatch_label': sw_label,
-            'sizes': sizes if mattress else [], 'secondary': sec, 'finance': finance_line(g('sale_price') or g('price')),
+            'sizes': sizes if mattress else [], 'secondary': sec, 'finance': finance_line(g('sale_price') or g('price'), g('id')),
             'warranty': has_warranty(ptype), 'swatch_terms': sw_terms, 'gallery': [e.text.strip() for e in it.findall('g:additional_image_link', namespaces=NS) if e.text and site_photo_ok(e.text.strip())]}
 
 WARRANTY = '10ετής εγγύηση'  # owner-approved 21/10: sofas and beds only (the "10 χρόνια γραπτή εγγύηση" claim in every JT ad)
@@ -131,11 +139,16 @@ def site_photo_ok(u):
         _SITE_QC = json.load(open(p)) if os.path.exists(p) else {}
     return bool(_SITE_QC.get(u, {}).get('ok'))
 
-def finance_line(price):
+def finance_line(price, iid=None, tbi=None):
     """v9 instalments pill, same split as the site (homepage instalments section + site product cards, 2026-10-19):
-    up to EUR 1,000 -> Klarna, 3 interest-free; up to EUR 10,000 -> TBI Bank, up to 60. No monthly amount (credit-cost figures need a representative example)."""
+    up to EUR 1,000 -> Klarna, 3 interest-free; up to EUR 10,000 -> TBI Bank, up to 60. No monthly amount (credit-cost figures need a representative example).
+    TBI test half (tbi_on): 3-tuple (chip, groups, 'N') drawn number-led by fin_pill; groups split by ' | ', the first number of each group is big."""
     try: p = float(price.split()[0])
     except (ValueError, IndexError): return None
+    if (tbi if tbi is not None else (iid and tbi_on(iid))):  # tbi=True/False forces the arm (supp_build video fallback)
+        if 0 < p <= 1000: return ('TBI', '6 άτοκες δόσεις', 'N')
+        if 1000 < p <= 10000: return ('TBI', '12 άτοκες | έως 60 δόσεις', 'N')
+        return None
     if 0 < p <= 1000: return ('Klarna', '3 άτοκες δόσεις')
     if 1000 < p <= 10000: return ('TBI', 'Έως 60 δόσεις')
     return None
@@ -293,8 +306,41 @@ def bg_alpha(t):
     alpha = np.where(bg, 0, np.where(near, np.maximum(soft, 0), 255)).astype('uint8')
     return Image.fromarray(alpha).filter(ImageFilter.GaussianBlur(1))
 
+FIN_H = lambda fin: 84 if fin and len(fin) == 3 else 72  # pill height; the bottom edge stays at y + 72 either way
+
+def fin_groups(text):
+    """'12 άτοκες | έως 60 δόσεις' -> [(pre, num, word, quiet)]: first numeric word is the big number; groups after the first are quiet."""
+    out = []
+    for i, gr in enumerate(text.split(' | ')):
+        w = gr.split(); k = next(j for j, t in enumerate(w) if t.isdigit())
+        out.append((' '.join(w[:k]), w[k], ' '.join(w[k + 1:]), i > 0))
+    return out
+
+def fin_pill_n(c, x, y, fin, sh=None):
+    """TBI test pill (owner pick 21/12, mocks A20/B21): chip + big number + words; later groups smaller and grey, split by a thin line."""
+    label, text, _ = fin; h = 84; top = y + 72 - h; d = ImageDraw.Draw(c); tl = lambda t, f: d.textlength(t, font=f)
+    fonts = lambda q: (FONT(500, 24), FONT(700, 40), FONT(600, 28)) if q else (FONT(500, 26), FONT(700, 56), FONT(600, 30))
+    gs = fin_groups(text)
+    gw = lambda g: (tl(g[0], fonts(g[3])[0]) + 8 if g[0] else 0) + tl(g[1], fonts(g[3])[1]) + 10 + tl(g[2], fonts(g[3])[2])
+    cw = tl(label, FONT(700, 28)) + 24 + 16
+    w = int(12 + cw + sum(gw(g) for g in gs) + 40 * (len(gs) - 1) + 24)
+    shadow(c, (x, top, x + w, top + h), h / 2, (sh or BTN_SH)[1:])
+    big = Image.new('RGBA', (w * X, h * X), (0, 0, 0, 0))
+    ImageDraw.Draw(big).rounded_rectangle((0, 0, big.width - 1, big.height - 1), radius=h * X // 2, fill='white')
+    big = big.resize((w, h), Image.LANCZOS); c.paste(big, (int(x), int(top)), big)
+    pill(c, x + 12, top + (h - 48) / 2, label, FONT(700, 28), CREAM, INK, h=48, pad=12)
+    cx, cy = x + 12 + cw, top + h / 2
+    for i, (pre, num, word, q) in enumerate(gs):
+        fp, fb, fs = fonts(q); col = INK2 if q else INK
+        if i: d.line((cx + 19, top + 20, cx + 19, top + h - 20), fill=LINE, width=3); cx += 40
+        if pre: d.text((cx, cy + 2), pre, font=fp, fill=INK2, anchor='lm'); cx += tl(pre, fp) + 8
+        d.text((cx, cy), num, font=fb, fill=col, anchor='lm'); cx += tl(num, fb) + 10
+        d.text((cx, cy + 2), word, font=fs, fill=col, anchor='lm'); cx += tl(word, fs)
+    return w
+
 def fin_pill(c, x, y, fin, h=72, sh=None):
     """White pill on the photo: dark provider chip (Klarna/TBI) + instalment line."""
+    if len(fin) == 3: return fin_pill_n(c, x, y, fin, sh=sh)
     label, text = fin
     d = ImageDraw.Draw(c); f = FONT(600, 36); chip = FONT(700, 28)
     cw = int(d.textlength(label, font=chip)) + 24; w = int(d.textlength(text, font=f)) + cw + 26 + 26
@@ -337,7 +383,7 @@ def card(it, out):
     area_top, area_bot = mg, HC - mg - BOT - info_h - TOP
     v9 = it.get('v9'); fin = it.get('finance') if v9 else None
     if v9 and cut:  # v9: cream panel the size of the photo frame, product centred, kept clear of the instalments pill
-        aw, ah = S - 2 * mg, area_bot - area_top; free = 24 + 72 + 12 if fin else 0
+        aw, ah = S - 2 * mg, area_bot - area_top; free = 24 + FIN_H(fin) + 12 if fin else 0
         pr = min(aw * 0.94 / im.width, (ah - free) * 0.94 / im.height); t = im.resize((round(im.width * pr), round(im.height * pr)), Image.LANCZOS)
         shadow(c, (mg, area_top, mg + aw, area_top + ah), 28, psh)
         panel = Image.new('RGB', (aw, ah), CREAM); panel.paste(t, ((aw - t.width) // 2, (ah - free - t.height) // 2 + 8), bg_alpha(t))

@@ -194,7 +194,7 @@ def video(it, out, W, H, secs=6.0, fps=30):
         fx, fy = (W - fw) // 2, mg + (ah - fh) // 2; info_x, info_y = mg + 4, mg + ah + TOPG; right = W - mg
     def framed(src, is_cut):
         if is_cut:
-            free = 24 + 72 + 12 if it['finance'] else 0
+            free = 24 + m.FIN_H(it['finance']) + 12 if it['finance'] else 0
             pr = min(fw * 0.94 / src.width, (fh - free) * 0.94 / src.height); t = src.resize((round(src.width * pr), round(src.height * pr)), Image.LANCZOS)
             fr = Image.new('RGB', (fw, fh), CREAM); fr.paste(t, ((fw - t.width) // 2, (fh - free - t.height) // 2 + 8), m.bg_alpha(t)); return fr
         return _contain(src, fw, fh) if MULTI else src.resize((fw, fh), Image.LANCZOS)

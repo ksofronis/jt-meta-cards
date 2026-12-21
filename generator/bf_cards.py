@@ -105,6 +105,7 @@ def chip_spec(kind, d, light=False):
     raise ValueError(kind)
 
 def fin_width(d, fin):
+    if len(fin) == 3: return m.fin_pill_n(m.Image.new('RGB', (2400, 200)), 0, 100, fin)  # TBI test pill (21/12): width from its own drawer
     f, chip = m.FONT(600, 36), m.FONT(700, 28); label, text = fin
     cw = int(d.textlength(label, font=chip)) + 24; return int(d.textlength(text, font=f)) + cw + 26 + 26
 

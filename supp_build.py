@@ -48,8 +48,10 @@ crops = json.load(open('v8_crops.json')) if os.path.exists('v8_crops.json') else
 def x_ok(i):
     if i not in v9x or i not in cur: return False
     crop = crops[i]['crop'] if i in crops and crops[i]['image'] == cur[i][0] else None
-    fin = '|'.join(make_v7.finance_line(price.get(i, '')) or ('-',)) + make_v7.name_salt(cur[i][1])
-    ok = v9x[i]['key'] in ([cur[i][0], cur[i][1], crop, fin + make_v7.x_salt(i)], [cur[i][0], cur[i][1], crop, fin + make_v7.X_SALT_PREV])  # previous design stays live until the new upload
+    fin = '|'.join(make_v7.finance_line(price.get(i, ''), i) or ('-',)) + make_v7.name_salt(cur[i][1])
+    # TBI test (21/12): the other arm's video stays live until this product's new one is uploaded (start of the test and rollback alike)
+    fins = {fin} | {'|'.join(make_v7.finance_line(price.get(i, ''), i, tbi=t) or ('-',)) + make_v7.name_salt(cur[i][1]) for t in (False, True)}
+    ok = v9x[i]['key'] in [[cur[i][0], cur[i][1], crop, f + sl] for f in fins for sl in (make_v7.x_salt(i), make_v7.X_SALT_PREV)]  # previous design stays live until the new upload
     return ok and bool(v9x[i].get('r2'))  # published only once uploaded to R2: v9x/ is gitignored, a local file is not a public URL (21/10)
 PAGES = 'https://ksofronis.github.io/jt-meta-cards/'
 R2_PUBLIC = open('r2_public.txt').read().strip().rstrip('/') + '/' if os.path.exists('r2_public.txt') else None  # bucket's public URL

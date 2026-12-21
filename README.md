@@ -157,3 +157,7 @@ Every hourly run of `meta-feed` now also runs `auto_cards.py` before `supp_build
 - **Card names:** leading model codes are dropped ("M30 Καθρέπτης" becomes "Καθρέπτης"); numbers under 100 are quantities and stay.
 - **Chain safety:** the `next` job runs even when a run fails, so one site timeout no longer stops the hourly chain.
 - **Note:** `r2.dev` URLs are rate-limited by Cloudflare; a custom domain on the bucket is the production-grade upgrade.
+
+## TBI number-led instalments test (owner 21/12/2026, mocks A20 + B21)
+Treated half (`tbi_ids.txt`, 662 ids) shows a "TBI" chip + big number: "6 άτοκες δόσεις" up to EUR 1,000, "12 άτοκες | έως 60 δόσεις" for EUR 1,000-10,000. Control half (`tbi_holdout.txt`, 660, record only) keeps Klarna 3 / TBI Έως 60. Split: band x family x 30 d impressions, seed 20263067, excludes direction A and v12 ids (`meta-cards/qc/2026-12-21/tbi-pills/test/split.py`). Analyse only ids in the two lists (difference-in-differences of link CTR vs the 30 d pre-period, per band).
+Rollback: empty `tbi_ids.txt`. Cards revert in ~13 runs; videos of the other arm stay published until each rebuild (supp_build x_ok accepts both arms). V9X_MAX is 40 during the rollover; set back to 10 once all treated videos are rebuilt.
