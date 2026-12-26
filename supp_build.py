@@ -71,7 +71,13 @@ tiers = json.load(open('product_tiers.json')) if os.path.exists('product_tiers.j
 # A title applies only while the live feed title still equals expected_live_title. Undo: empty a9_titles.csv to its header row.
 a9 = {r['id']: r for r in csv.DictReader(open('a9_titles.csv', encoding='utf-8'))} if os.path.exists('a9_titles.csv') else {}
 a9t = lambda i: a9[i]['title'] if i in a9 and cur[i][1] == a9[i]['expected_live_title'] else cur[i][1]
+# One true line per product for the ad headline {{product.short_description}} (owner 26/12/2026). No live ad reads this field except the clones.
+# A line applies only while the live title still equals expected_live_title; new or renamed products get the general line, so no cell is empty.
+# Undo: delete ad_lines.csv (the column then repeats the general line).
+AD_LINE = 'Από τη JT Home Design.'
+adl = {r['id']: r for r in csv.DictReader(open('ad_lines.csv', encoding='utf-8'))} if os.path.exists('ad_lines.csv') else {}
+line = lambda i: adl[i]['line'] if i in adl and cur[i][1] == adl[i]['expected_live_title'] else AD_LINE
 with open('feed/supplementary.csv', 'w', newline='') as f:
-    w = csv.writer(f); w.writerow(['id', 'image_link', 'additional_image_link', 'video[0].url', 'video[1].url', 'custom_label_4', 'title'])
-    w.writerows([r[0], r[1], *more(r[0]), tiers.get(r[0], 'jt_new'), a9t(r[0])] for r in rows)
+    w = csv.writer(f); w.writerow(['id', 'image_link', 'additional_image_link', 'video[0].url', 'video[1].url', 'custom_label_4', 'title', 'short_description'])
+    w.writerows([r[0], r[1], *more(r[0]), tiers.get(r[0], 'jt_new'), a9t(r[0]), line(r[0])] for r in rows)
 print('supplementary rows', len(rows), 'of first', n, '| auto', sum(1 for r in rows if '/auto/' in r[1]), '| v2', sum(1 for r in rows if '/v2/' in r[1]), '| v3', sum(1 for r in rows if '/v3/' in r[1]), '| v4', sum(1 for r in rows if '/v4/' in r[1]), '| v5', sum(1 for r in rows if '/v5/' in r[1]), '| v6', sum(1 for r in rows if '/v6/' in r[1]), '| v7', sum(1 for r in rows if '/v7/' in r[1]), '| v9 extras', sum(1 for r in rows if x_ok(r[0])))
