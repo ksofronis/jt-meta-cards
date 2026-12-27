@@ -49,10 +49,7 @@ jobs:
             python3 v9x_merge.py /tmp/parts/*.json && python3 supp_build.py || exit 1
             git add v9x_manifest.json feed/supplementary.csv supp_count.txt; git diff --cached --quiet && exit 0
             git commit -q -m "feed refresh: bulk videos"
-            if git push -q; then
-              sleep 5400  # Meta reads the feed hourly: keep the old files until it has the new addresses
-              python3 v9x_merge.py --drop /tmp/v9x_old.json; exit 0
-            fi
+            git push -q && exit 0  # the old video files stay in the bucket: undo = the previous v9x_manifest.json from git
             git fetch -q; git reset -q --hard origin/main  # someone pushed meanwhile: rebuild on the newest commit
           done
           exit 1

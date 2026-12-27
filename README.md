@@ -168,5 +168,5 @@ The spot left of the phone pill shows one approved fact per product: `bottom_lef
 - Every fact is stated on the product's own page. A new line needs the same check (source text + numbers) and a look at the card.
 - Nine chairs and stools show the size only until the shop confirms the seat height: 51749, 89439, 59235, 81246, 85593, 81245, 56504, 80492, 80480.
 - **Running tests:** the TBI wording test and the extra-facts test (A1) got this change on both halves on 27/12/2026. Read them with that date as a break.
-- **Bulk videos:** workflow `videos-bulk` (started by hand) rebuilds every outdated video in 12 parallel parts and publishes them in one commit; old videos stay live until then. The hourly job is untouched.
+- **Bulk videos:** workflow `videos-bulk` (started by hand) rebuilds every outdated video in 12 parallel parts and publishes them in one commit; old videos stay live until then, and their files stay in the bucket after it (27/12: nothing deleted). `v9x_merge.py --drop` can remove them later, on the owner's yes. The hourly job is untouched.
 - **Rollback:** replace `bottom_left.json` with `{}` and run `meta-feed` with a higher `V7_MAX`; videos follow through `videos-bulk`.
