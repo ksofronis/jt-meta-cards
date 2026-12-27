@@ -1,0 +1,58 @@
+# One-time bulk rebuild of the product videos after a design change (started by hand). The hourly meta-feed job keeps running as usual.
+name: videos-bulk
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: videos-bulk
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      V9X_MAX: '150'
+      V9X_SHARD: ${{ matrix.shard }}/12
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: sudo apt-get install -y -qq fonts-liberation ffmpeg >/dev/null && pip install -q pillow numpy boto3
+      - run: timeout 320m python3 v9_extras.py || true  # finished products are kept in the part file
+      - run: mv v9x_part.json part-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.shard }}", path: 'part-*.json', retention-days: 5}
+  publish:
+    needs: render
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    env:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/parts, merge-multiple: true}
+      - run: sudo apt-get install -y -qq fonts-liberation >/dev/null && pip install -q pillow numpy boto3
+      - run: |
+          git config user.name "jt-feed-bot"; git config user.email "jt-feed-bot@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            python3 v9x_merge.py /tmp/parts/*.json && python3 supp_build.py || exit 1
+            git add v9x_manifest.json feed/supplementary.csv supp_count.txt; git diff --cached --quiet && exit 0
+            git commit -q -m "feed refresh: bulk videos"
+            if git push -q; then
+              sleep 5400  # Meta reads the feed hourly: keep the old files until it has the new addresses
+              python3 v9x_merge.py --drop /tmp/v9x_old.json; exit 0
+            fi
+            git fetch -q; git reset -q --hard origin/main  # someone pushed meanwhile: rebuild on the newest commit
+          done
+          exit 1

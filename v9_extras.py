@@ -37,6 +37,10 @@ key = lambda it: [g(it, 'image_link'), g(it, 'title'), crop_of(it), fin_of(it)]
 man = json.load(open('v9x_manifest.json')) if os.path.exists('v9x_manifest.json') else {}
 todo = [items[i] for i in top if i in items and man.get(i, {}).get('key') != key(items[i])]
 print('top', len(top), '| in feed', sum(i in items for i in top), '| needing extras', len(todo), '| this run', min(len(todo), MAX))
+SHARD = os.environ.get('V9X_SHARD')  # "k/n": one part of a one-time bulk rollout (.github/workflows/videos_bulk.yml); keeps old files, writes a part for v9x_merge.py
+if SHARD:
+    a, n = map(int, SHARD.split('/')); first = {l.strip() for l in open('v9_top.txt')}
+    todo = sorted(todo, key=lambda it: g(it, 'id') not in first)[a::n]; part = {}; top = list(set(top) | set(man)); print('shard', SHARD, len(todo[:MAX]))
 os.makedirs('v9x', exist_ok=True); made = 0
 for iid in [i for i in man if i not in set(top)]:  # dropped from the top list: remove its files (keeps the Pages site under 1 GB)
     for f in man[iid].get('files', {}).values(): drop(f, man[iid].get('r2'))
@@ -56,9 +60,10 @@ for it in todo[:MAX]:
             for f in files.values(): put(f)
         except Exception as e: print('upload failed', iid, str(e)[:120]); continue
         for f in files.values(): os.remove(f)  # the bucket holds them; nothing large goes into git
-    for old in man.get(iid, {}).get('files', {}).values():
+    for old in [] if SHARD else man.get(iid, {}).get('files', {}).values():
         if old not in files.values(): drop(old, man[iid].get('r2'))
     man[iid] = {'key': k, 'files': files, 'qc': qc, **({'r2': True} if R2 else {})}; made += 1
+    if SHARD: part[iid] = man[iid]; json.dump(part, open('v9x_part.json', 'w'), ensure_ascii=False); continue
     json.dump(man, open('v9x_manifest.json', 'w'), ensure_ascii=False, indent=0)  # saved per product: a timeout keeps finished work
 print('v9 extras made', made)
 json.dump(man, open('v9x_manifest.json', 'w'), ensure_ascii=False, indent=0)
