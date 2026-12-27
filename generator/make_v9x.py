@@ -179,7 +179,7 @@ def video(it, out, W, H, secs=6.0, fps=30):
     if vertical:
         sz_top, sz_bot = int(H * 0.14), int(H * 0.80); pad = 40
         cx0, cx1 = M, W - M; iw = cx1 - cx0 - 2 * pad
-        info_h = EH + NMV + G + (84 + G if pick else 0) + (50 + 40 if it['dims'] else 0) + phh + 28 + 40
+        info_h = EH + NMV + G + (84 + G if pick else 0) + (84 + 30 if it.get('bl') else 50 + 40 if it['dims'] else 0) + phh + 28 + 40
         ph_max = sz_bot - sz_top - 2 * pad - 44 - info_h
         if cut or MULTI: fw, fh = iw, min(ph_max, int(iw * (0.8 if cut else 0.75)))
         else: r = min(iw / im.width, ph_max / im.height); fw, fh = round(im.width * r), round(im.height * r)
@@ -264,15 +264,18 @@ def video(it, out, W, H, secs=6.0, fps=30):
         if not d11: E.append((st, lambda c, dy, cx=cx, y=y: ImageDraw.Draw(c).text((cx + 6, y + rad + 2 + dy), f"{len(it['swatches'])} χρώματα", font=FONT(500, 44 if vertical else 42), fill=INK2, anchor='lm')))
         y += (84 if (vertical or d11) else 76) + G
     pw = int(ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(PHONE, font=pf) + 2 * 30 + ph.width + 14)
+    bl = it.get('bl')  # approved bottom-left line (owner 27/12), same as on the main card
     if vertical:
-        if it['dims']:
+        if bl: E.append((T['dims'], lambda c, dy, y=y: m.bottom_left.draw(c, bl, info_x, y, 84, right, FONT, INK, INK2, dy=dy))); y += 84 + 30
+        elif it['dims']:
             def dims_(c, dy, y=y):
                 ic = m.ruler_icon(48, INK2); c.paste(ic, (info_x - 2, y + 1 + dy), ic); ImageDraw.Draw(c).text((info_x + 66, y + 25 + dy), it['dims'], font=FONT(500, 46), fill=INK2, anchor='lm')
             E.append((T['dims'], dims_)); y += 50 + 40
         E.append((T['phone'], lambda c, dy, y=y: m.pill(c, info_x, y + dy, PHONE, pf, CREAM, INK, h=phh, pad=30, depth=bsh, icon=ph)))
         E.append((T['loc'], lambda c, dy, y=y: loc_line(c, info_x + 4, y + phh + 20 + dy, 48, size=38, color=INK2)))
     else:
-        if it['dims']:
+        if bl: E.append((T['dims'], lambda c, dy, y=y: m.bottom_left.draw(c, bl, info_x, y, phh, right - pw - 24, FONT, INK, INK2, k=0.92, dy=dy)))
+        elif it['dims']:
             def dims_(c, dy, y=y):
                 d = ImageDraw.Draw(c); ic = m.ruler_icon(46, INK2); c.paste(ic, (info_x - 2, y + 15 + dy), ic)
                 dt, df = m.fit(d, it['dims'], 500, 42, right - pw - 24 - (info_x + 62), floor=34); d.text((info_x + 62, y + 38 + dy), dt, font=df, fill=INK2, anchor='lm')

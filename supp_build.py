@@ -51,7 +51,8 @@ def x_ok(i):
     fin = '|'.join(make_v7.finance_line(price.get(i, ''), i) or ('-',)) + make_v7.name_salt(cur[i][1])
     # TBI test (21/12): the other arm's video stays live until this product's new one is uploaded (start of the test and rollback alike)
     fins = {fin} | {'|'.join(make_v7.finance_line(price.get(i, ''), i, tbi=t) or ('-',)) + make_v7.name_salt(cur[i][1]) for t in (False, True)}
-    ok = v9x[i]['key'] in [[cur[i][0], cur[i][1], crop, f + sl] for f in fins for sl in (make_v7.x_salt(i), make_v7.X_SALT_PREV)]  # previous design stays live until the new upload
+    nobl = lambda k: k[:3] + [re.sub(r'\|BL[0-9a-f]{6}', '', k[3])]  # bottom-left line (27/12): a video with the old or no line stays live until its new one is uploaded
+    ok = nobl(v9x[i]['key']) in [nobl(k) for k in [[cur[i][0], cur[i][1], crop, f + sl] for f in fins for sl in (make_v7.x_salt(i), make_v7.X_SALT_PREV)]]  # previous design stays live until the new upload
     return ok and bool(v9x[i].get('r2'))  # published only once uploaded to R2: v9x/ is gitignored, a local file is not a public URL (21/10)
 PAGES = 'https://ksofronis.github.io/jt-meta-cards/'
 R2_PUBLIC = open('r2_public.txt').read().strip().rstrip('/') + '/' if os.path.exists('r2_public.txt') else None  # bucket's public URL

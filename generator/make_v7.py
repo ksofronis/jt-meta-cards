@@ -5,6 +5,7 @@ Every text is >= 34px on the 1080 canvas, so it stays readable at ~360px (Storie
 Library only: v7_cards.py builds items from the live feed and calls card(item, out_path)."""
 import unicodedata, ast, io, os, re, sys, json, math, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont, ImageChops
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bottom_left
 
 HERE = os.path.dirname(os.path.abspath(__file__))  # generator/
 ASSETS = os.path.join(HERE, 'v7')  # Inter fonts, the site's swatch sprites and library (snapshot of jtpk.js, 2026-10-19)
@@ -49,7 +50,7 @@ T_IDS = _ids('tbi_ids.txt')
 _t_clash = T_IDS & (set(A_FACTS) | set(P1_ROOM) | P1_HOLD)
 if _t_clash: print('TBI test: ids also in direction A / v12 tests keep the old pill:', sorted(_t_clash)[:20])  # one test per product
 tbi_on = lambda iid: iid in T_IDS and iid not in _t_clash
-x_salt = lambda iid: ('|V14' if d11_on(iid) else '|V13') + ('|P1' if p1_on(iid) else '') + ('|A1' if a_on(iid) else '')  # per-product video design salt
+x_salt = lambda iid, bl=True: ('|V14' if d11_on(iid) else '|V13') + ('|P1' if p1_on(iid) else '') + ('|A1' if a_on(iid) else '') + (bottom_left.salt(iid) if bl else '')  # per-product video design salt
 X_SALT_PREV = '|V13'  # supp_build keeps publishing the previous videos until each product's new ones are uploaded
 X_SALT = '|V14' if D11 else '|V13'  # V14: v11 deeper-card video design; V13: video carries the warranty chip like the main card; V12: video gallery shots only from site photos cleared as product photos; V11: complete from frame 0 (21/10)  # v10 video (hook + gallery shots + swatch-row cycle, 2026-10-21): part of the extras key, so every extra rebuilds once
 name_salt = lambda title: '|nc' if CODE.match(title or '') else ''  # in the card hash, so affected cards get a new file name
@@ -114,7 +115,7 @@ def build(it):
         if not dim_s and af.get('dims'): dim_s = af['dims']
         if not sw and len(af.get('colours') or []) > 1:
             sw_terms = [n for n, _ in af['colours']]; sw = [{'hex': h} for _, h in af['colours']]; sw_label = f'{len(sw)} χρώματα'
-    return {'d11': d11_on(g('id')), 'id': g('id'), 'name': name, 'dims': dim_s, 'image': P1_ROOM[g('id')] if p1_on(g('id')) else g('image_link'), 'p1': p1_on(g('id')), 'a1': bool(af),
+    return {'d11': d11_on(g('id')), 'id': g('id'), 'name': name, 'dims': dim_s, 'bl': bottom_left.line_of(g('id'), g('title')), 'image': P1_ROOM[g('id')] if p1_on(g('id')) else g('image_link'), 'p1': p1_on(g('id')), 'a1': bool(af),
             'badges': list(dict.fromkeys(b))[:2], 'swatches': sw, 'swatch_label': sw_label,
             'sizes': sizes if mattress else [], 'secondary': sec, 'finance': finance_line(g('sale_price') or g('price'), g('id')),
             'warranty': has_warranty(ptype), 'swatch_terms': sw_terms, 'gallery': [e.text.strip() for e in it.findall('g:additional_image_link', namespaces=NS) if e.text and site_photo_ok(e.text.strip())]}
@@ -282,6 +283,7 @@ def ruler_icon(size, color):
     for i in range(1, 6): tx = x0 + w * i / 6; d.line((tx, y0, tx, y0 + h * (0.5 if i % 2 else 0.35)), fill=color, width=lw)
     return im.rotate(45, resample=Image.BICUBIC).crop((b // 2, b // 2, b * 3 // 2, b * 3 // 2)).resize((size, size), Image.LANCZOS)
 
+bottom_left.RULER = ruler_icon
 def fit(d, text, weight, size, maxw, floor=42):
     while size > floor and d.textlength(text, font=FONT(weight, size)) > maxw: size -= 2
     f = FONT(weight, size)
@@ -429,7 +431,8 @@ def card(it, out):
     ph = Image.merge('RGBA', (*Image.new('RGB', ph.size, CREAM).split(), ph.split()[3]))  # cream icon on the dark button
     pf = FONT(700, 46); pw = int(d.textlength(PHONE, font=pf) + 2 * 30 + ph.width + 14)
     pill(c, S - mg - pw, y, PHONE, pf, CREAM, INK, h=ROW, pad=30, depth=bsh, icon=ph)
-    if it['dims']:
+    if it.get('bl'): bottom_left.draw(c, it['bl'], x, y, ROW, S - mg - pw - 24, FONT, INK, INK2)  # approved line (owner 27/12)
+    elif it['dims']:
         ic = ruler_icon(52, INK2); c.paste(ic, (x - 2, y + 16), ic)
         dt, df = fit(d, it['dims'], 600, 48, S - mg - pw - 24 - (x + 68), floor=36)
         d.text((x + 68, y + ROW / 2), dt, font=df, fill=INK, anchor='lm')
