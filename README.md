@@ -161,3 +161,12 @@ Every hourly run of `meta-feed` now also runs `auto_cards.py` before `supp_build
 ## TBI number-led instalments test (owner 21/12/2026, mocks A20 + B21)
 Treated half (`tbi_ids.txt`, 662 ids) shows a "TBI" chip + big number: "6 άτοκες δόσεις" up to EUR 1,000, "12 άτοκες | έως 60 δόσεις" for EUR 1,000-10,000. Control half (`tbi_holdout.txt`, 660, record only) keeps Klarna 3 / TBI Έως 60. Split: band x family x 30 d impressions, seed 20263067, excludes direction A and v12 ids (`meta-cards/qc/2026-12-21/tbi-pills/test/split.py`). Analyse only ids in the two lists: treated vs control in the same days, per band (both halves face the same season, budgets and auctions). Do not use Black Friday (to 10/12) as a baseline (owner 21/12). Second view: the 7 days before the push (14-20/12) as each half's own baseline, before vs after per half and the difference between halves.
 Rollback: empty `tbi_ids.txt`. Cards revert in ~13 runs; videos of the other arm stay published until each rebuild (supp_build x_ok accepts both arms). V9X_MAX is 40 during the rollover; set back to 10 once all treated videos are rebuilt.
+
+## Bottom-left line (owner 27/12/2026)
+The spot left of the phone pill shows one approved fact per product: `bottom_left.json` = {id: {title, icon, l1, l2}}, drawn by `generator/bottom_left.py` on the main card and both videos. 1,089 products: 691 cards that had an empty spot, 398 that showed the size (owner: benefit only, the size line is gone there; it stays in the ad title).
+- A line is used only while the live title equals the stored title; otherwise the card falls back to the plain size.
+- Every fact is stated on the product's own page. A new line needs the same check (source text + numbers) and a look at the card.
+- Nine chairs and stools show the size only until the shop confirms the seat height: 51749, 89439, 59235, 81246, 85593, 81245, 56504, 80492, 80480.
+- **Running tests:** the TBI wording test and the extra-facts test (A1) got this change on both halves on 27/12/2026. Read them with that date as a break.
+- **Bulk videos:** workflow `videos-bulk` (started by hand) rebuilds every outdated video in 12 parallel parts and publishes them in one commit; old videos stay live until then. The hourly job is untouched.
+- **Rollback:** replace `bottom_left.json` with `{}` and run `meta-feed` with a higher `V7_MAX`; videos follow through `videos-bulk`.
