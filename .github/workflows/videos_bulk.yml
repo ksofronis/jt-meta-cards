@@ -53,7 +53,8 @@ jobs:
       - run: |
           git config user.name "jt-feed-bot"; git config user.email "jt-feed-bot@users.noreply.github.com"
           for i in 1 2 3 4; do
-            python3 v9x_merge.py /tmp/parts/*.json && python3 supp_build.py || exit 1
+            # a site hiccup while reading the shop file (28/12: HTTP 520) is retried, not fatal
+            python3 v9x_merge.py /tmp/parts/*.json && python3 supp_build.py || { git reset -q --hard origin/main; sleep 60; continue; }
             git add v9x_manifest.json feed/supplementary.csv supp_count.txt; git diff --cached --quiet && exit 0
             git commit -q -m "feed refresh: bulk videos"
             git push -q && exit 0  # the old video files stay in the bucket: undo = the previous v9x_manifest.json from git
