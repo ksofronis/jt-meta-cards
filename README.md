@@ -141,7 +141,7 @@ Every hourly run of `meta-feed` now also runs `auto_cards.py` before `supp_build
 ## 12. v9: instalments pill, cream backdrop, cards 2/3 and videos (added 19/10/2026)
 
 - **Switch:** `v9.txt` = `on`. Rollback: empty the file. `v7_cards.py` then rebuilds every card back to v7/v8 (60 per run) and `supp_build.py` stops sending extras.
-- **Card 1 (all products, `v7/`):** instalment pill on the photo, same split as the site: up to EUR 1,000 `Klarna · 3 άτοκες δόσεις`, up to EUR 10,000 `TBI · Έως 60 δόσεις`, none above. No monthly amount. White-background shots sit on a cream panel. The pill label is part of the file hash, so a card rebuilds when a price crosses EUR 1,000.
+- **Card 1 (all products, `v7/`):** instalment pill on the photo, same split as the site: up to EUR 1,000 `TBI · 6 άτοκες δόσεις` (all products since 28/12/2026, before that `Klarna · 3 άτοκες δόσεις`), up to EUR 10,000 `TBI · Έως 60 δόσεις`, none above. No monthly amount. White-background shots sit on a cream panel. The pill label is part of the file hash, so a card rebuilds when a price crosses EUR 1,000.
 - **Extras (top products only, `v9x/`, `v9_extras.py`, `generator/make_v9x.py`):** `v9_top.txt` lists 200 ids (top by catalog-ad impressions, last 28 days to 19/10, plus Meta's top-48 by product views). Per product: card 2 colour range (only with swatches), card 3 dimensions + `Αχαρνές · Πανελλαδικά` + phone, video 9:16 and 1:1 (6 s, 60 fps, H.264 CRF 26). About 1.2 MB per product.
 - **Feed:** `supplementary.csv` gains `additional_image_link` (cards 2/3 first, then the product's own site gallery, max 20; every row repeats its site gallery so nothing is blanked), `video[0].url` (9:16) and `video[1].url` (1:1). Extras are sent only while `v9x_manifest.json` matches the live photo, title, crop and price band.
 - **Size budget:** GitHub Pages publishes at most 1 GB. Site after v9 is about 0.9 GB. Products dropped from `v9_top.txt` have their extras deleted on the next run. Do not grow the top list without checking the site size.
@@ -157,6 +157,13 @@ Every hourly run of `meta-feed` now also runs `auto_cards.py` before `supp_build
 - **Card names:** leading model codes are dropped ("M30 Καθρέπτης" becomes "Καθρέπτης"); numbers under 100 are quantities and stay.
 - **Chain safety:** the `next` job runs even when a run fails, so one site timeout no longer stops the hourly chain.
 - **Note:** `r2.dev` URLs are rate-limited by Cloudflare; a custom domain on the bucket is the production-grade upgrade.
+
+## TBI 6 on every product up to EUR 1,000 (owner 28/12/2026)
+Every card and both videos of every product up to EUR 1,000 show "TBI 6 άτοκες δόσεις" (number-led style A20), whatever test list the product is in; new products get it by themselves. Reason (owner): the TBI offer is better than Klarna 3. The site has shown the same rule since 21/12. Changed that day: 813 products (391 control half, 420 direction A, 2 v12).
+- The rule is one line in `finance_line` (`generator/make_v7.py`). Undo: `tbi = bool(iid and tbi_on(iid))`, then the cards rebuild (60 per hourly run) and `videos-bulk` rebuilds the videos.
+- The TBI test below ended on 28/12/2026 for products up to EUR 1,000: no control half is left there. It goes on only for EUR 1,000-10,000.
+- Direction A and v12 tests: both halves changed on 28/12/2026. Read them with that date as a break, as with 27/12.
+- `finance_line(..., tbi=False)` must keep returning the Klarna pill: `supp_build.py` uses it to keep an old video live until its new one is uploaded.
 
 ## TBI number-led instalments test (owner 21/12/2026, mocks A20 + B21)
 Treated half (`tbi_ids.txt`, 662 ids) shows a "TBI" chip + big number: "6 άτοκες δόσεις" up to EUR 1,000, "12 άτοκες | έως 60 δόσεις" for EUR 1,000-10,000. Control half (`tbi_holdout.txt`, 660, record only) keeps Klarna 3 / TBI Έως 60. Split: band x family x 30 d impressions, seed 20263067, excludes direction A and v12 ids (`meta-cards/qc/2026-12-21/tbi-pills/test/split.py`). Analyse only ids in the two lists: treated vs control in the same days, per band (both halves face the same season, budgets and auctions). Do not use Black Friday (to 10/12) as a baseline (owner 21/12). Second view: the 7 days before the push (14-20/12) as each half's own baseline, before vs after per half and the difference between halves.

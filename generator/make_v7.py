@@ -44,7 +44,8 @@ A_HOLD = {l.strip() for l in open(os.path.join(_ROOT, 'a_holdout.txt')) if l.str
 a_on = lambda iid: iid in A_FACTS and iid not in A_HOLD
 # TBI number-led instalments test (owner 21/12/2026, picked mocks A20 + B21): the treated half shows a "TBI" chip + big number:
 # up to EUR 1,000 "6 άτοκες δόσεις" (site plan, jttbi snippet), EUR 1,000-10,000 "12 άτοκες | έως 60 δόσεις" (60 smaller, grey).
-# Control half keeps Klarna 3 / TBI Έως 60. tbi_ids.txt = treated ids, tbi_holdout.txt = control ids (record only). Rollback: empty tbi_ids.txt
+# Owner 28/12/2026: every product up to EUR 1,000 shows "TBI 6 άτοκες δόσεις", whatever list it is in (finance_line), so the lists now decide
+# only EUR 1,000-10,000: control half keeps TBI Έως 60. tbi_ids.txt = treated ids, tbi_holdout.txt = control ids (record only). Rollback of that half: empty tbi_ids.txt
 _ids = lambda f: {l.strip() for l in open(os.path.join(_ROOT, f)) if l.strip() and not l.startswith('#')} if os.path.exists(os.path.join(_ROOT, f)) else set()
 T_IDS = _ids('tbi_ids.txt')
 _t_clash = T_IDS & (set(A_FACTS) | set(P1_ROOM) | P1_HOLD)
@@ -142,11 +143,14 @@ def site_photo_ok(u):
 
 def finance_line(price, iid=None, tbi=None):
     """v9 instalments pill, same split as the site (homepage instalments section + site product cards, 2026-10-19):
-    up to EUR 1,000 -> Klarna, 3 interest-free; up to EUR 10,000 -> TBI Bank, up to 60. No monthly amount (credit-cost figures need a representative example).
-    TBI test half (tbi_on): 3-tuple (chip, groups, 'N') drawn number-led by fin_pill; groups split by ' | ', the first number of each group is big."""
+    up to EUR 1,000 -> TBI, 6 interest-free, every product (owner 28/12/2026; the site shows the same since 21/12); up to EUR 10,000 -> TBI Bank, up to 60.
+    No monthly amount (credit-cost figures need a representative example). tbi=False still returns the old Klarna pill: supp_build uses it only to recognise
+    a video that is not rebuilt yet. Rollback: tbi = bool(iid and tbi_on(iid)).
+    Number-led pill (all up to EUR 1,000, test half above): 3-tuple (chip, groups, 'N') drawn number-led by fin_pill; groups split by ' | ', the first number of each group is big."""
     try: p = float(price.split()[0])
     except (ValueError, IndexError): return None
-    if (tbi if tbi is not None else (iid and tbi_on(iid))):  # tbi=True/False forces the arm (supp_build video fallback)
+    if tbi is None: tbi = p <= 1000 or bool(iid and tbi_on(iid))  # tbi=True/False forces the arm (supp_build video fallback)
+    if tbi:
         if 0 < p <= 1000: return ('TBI', '6 άτοκες δόσεις', 'N')
         if 1000 < p <= 10000: return ('TBI', '12 άτοκες | έως 60 δόσεις', 'N')
         return None
