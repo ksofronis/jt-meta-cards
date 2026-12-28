@@ -30688,11 +30688,11 @@ null,
 "https://jthomedesign.gr/wp-content/uploads/2026/11/thassos2.jpg",
 "Κρεβάτι Thassos",
 null,
-"TBI|6 άτοκες δόσεις|N|V13|BLa63cc1"
+"TBI|12 άτοκες | έως 60 δόσεις|N|V13|BLa63cc1"
 ],
 "files": {
-"story": "v9x/93066-d46eae0c-story.mp4",
-"feed": "v9x/93066-d46eae0c-feed.mp4"
+"story": "v9x/93066-35713143-story.mp4",
+"feed": "v9x/93066-35713143-feed.mp4"
 },
 "qc": {
 "story": true,
@@ -30982,6 +30982,40 @@ null,
 "files": {
 "story": "v9x/83098-01b39654-story.mp4",
 "feed": "v9x/83098-01b39654-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"94328": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2025/01/DSC0738.jpg",
+"Κρεβάτι Angel 185×249",
+null,
+"TBI|6 άτοκες δόσεις|N|V13"
+],
+"files": {
+"story": "v9x/94328-6586c6e6-story.mp4",
+"feed": "v9x/94328-6586c6e6-feed.mp4"
+},
+"qc": {
+"story": true,
+"feed": true
+},
+"r2": true
+},
+"75673": {
+"key": [
+"https://jthomedesign.gr/wp-content/uploads/2023/10/nikol.jpg",
+"Σαλόνι Γωνία Nikol 270x220x89",
+null,
+"TBI|6 άτοκες δόσεις|N|V13"
+],
+"files": {
+"story": "v9x/75673-8cd78c9c-story.mp4",
+"feed": "v9x/75673-8cd78c9c-feed.mp4"
 },
 "qc": {
 "story": true,
