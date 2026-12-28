@@ -76,7 +76,10 @@ _store = {}
 def store(gid):  # WooCommerce Store API (public): variation attributes; cached per run
     if gid not in _store:
         u = f'https://jthomedesign.gr/wp-json/wc/store/v1/products/{int(gid)}'
-        _store[gid] = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30))
+        try: _store[gid] = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30))
+        except urllib.error.HTTPError as e:  # deleted from the shop but still in its feed: draw the card without colours, never block it
+            if e.code != 404 or b'product_invalid_id' not in e.read(): raise
+            _store[gid] = {'attributes': []}
     return _store[gid]
 
 def build(it):
